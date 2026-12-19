@@ -1,0 +1,18 @@
+Finalize Aggregate  (cost=158490.76..158490.77 rows=1 width=8) (actual time=1347.916..1357.191 rows=1.00 loops=1)
+  Buffers: shared hit=94374
+  ->  Gather  (cost=158490.55..158490.76 rows=2 width=8) (actual time=1346.372..1357.162 rows=3.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=94374
+        ->  Partial Aggregate  (cost=157490.55..157490.56 rows=1 width=8) (actual time=1330.644..1330.644 rows=1.00 loops=3)
+              Buffers: shared hit=94374
+              ->  Parallel Seq Scan on orders  (cost=0.00..157437.99 rows=21021 width=0) (actual time=6.112..1222.686 rows=1142751.33 loops=3)
+                    Filter: (EXTRACT(year FROM created_at) = '2025'::numeric)
+                    Rows Removed by Filter: 2223915
+                    Buffers: shared hit=94374
+Planning Time: 0.094 ms
+JIT:
+  Functions: 14
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.756 ms (Deform 0.176 ms), Inlining 0.000 ms, Optimization 0.516 ms, Emission 17.825 ms, Total 19.097 ms
+Execution Time: 1357.541 ms

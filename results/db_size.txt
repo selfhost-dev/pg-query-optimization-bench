@@ -1,0 +1,7 @@
+database: 5563 MB
+tables: 2786 MB
+indexes: 2769 MB
+orders: 2335 MB
+order_items: 3066 MB
+customers: 141 MB
+products: 13 MB

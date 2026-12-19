@@ -1,0 +1,20 @@
+Limit  (cost=247043.88..247046.21 rows=20 width=46) (actual time=926.975..936.089 rows=20.00 loops=1)
+  Buffers: shared hit=93596
+  ->  Gather Merge  (cost=247043.88..1411584.05 rows=9998930 width=46) (actual time=926.034..935.145 rows=20.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=93596
+        ->  Sort  (cost=246043.86..256459.41 rows=4166221 width=46) (actual time=907.617..907.619 rows=16.33 loops=3)
+              Sort Key: created_at DESC
+              Sort Method: top-N heapsort  Memory: 28kB
+              Buffers: shared hit=93596
+              Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 28kB
+              ->  Parallel Seq Scan on orders  (cost=0.00..135182.21 rows=4166221 width=46) (actual time=0.687..375.544 rows=3333333.33 loops=3)
+                    Buffers: shared hit=93520
+Planning Time: 0.085 ms
+JIT:
+  Functions: 1
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.062 ms (Deform 0.000 ms), Inlining 0.000 ms, Optimization 0.101 ms, Emission 0.837 ms, Total 1.000 ms
+Execution Time: 936.217 ms

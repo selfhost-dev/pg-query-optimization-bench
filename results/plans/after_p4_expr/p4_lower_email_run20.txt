@@ -1,0 +1,10 @@
+Bitmap Heap Scan on customers  (cost=66.67..4318.91 rows=5000 width=53) (actual time=0.008..0.008 rows=1.00 loops=1)
+  Recheck Cond: (lower(email) = 'user500000@example.com'::text)
+  Heap Blocks: exact=1
+  Buffers: shared hit=4
+  ->  Bitmap Index Scan on idx_customers_lower_email  (cost=0.00..65.42 rows=5000 width=0) (actual time=0.005..0.005 rows=1.00 loops=1)
+        Index Cond: (lower(email) = 'user500000@example.com'::text)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.019 ms
+Execution Time: 0.014 ms

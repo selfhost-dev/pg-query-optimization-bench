@@ -1,0 +1,4 @@
+insert_bench label=pk_only rows=100000 elapsed=39.066s rows/s=2559.7 commit_every=1000
+insert_bench label=after_all_indexes rows=100000 elapsed=44.338s rows/s=2255.4 commit_every=1000
+insert_bench label=after_all_indexes rows=100000 elapsed=55.155s rows/s=1813.1 commit_every=1000
+insert_bench label=after_all_indexes_run2 rows=100000 elapsed=40.456s rows/s=2471.8 commit_every=1000

@@ -1,0 +1,7 @@
+Index Only Scan using idx_orders_customer_cover on orders  (cost=0.56..1.85 rows=11 width=22) (actual time=0.005..0.007 rows=14.00 loops=1)
+  Index Cond: (customer_id = 123456)
+  Heap Fetches: 0
+  Index Searches: 1
+  Buffers: shared hit=7
+Planning Time: 0.023 ms
+Execution Time: 0.013 ms

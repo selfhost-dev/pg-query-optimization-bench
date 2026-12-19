@@ -1,0 +1,14 @@
+Nested Loop  (cost=1.00..52.66 rows=36 width=26) (actual time=0.010..0.050 rows=30.00 loops=1)
+  Buffers: shared hit=62
+  ->  Index Scan using idx_orders_customer_cover on orders o  (cost=0.56..15.07 rows=12 width=14) (actual time=0.005..0.011 rows=12.00 loops=1)
+        Index Cond: (customer_id = 123456)
+        Index Searches: 1
+        Buffers: shared hit=16
+  ->  Index Scan using idx_order_items_order_id on order_items oi  (cost=0.44..2.95 rows=18 width=20) (actual time=0.002..0.003 rows=2.50 loops=12)
+        Index Cond: (order_id = o.id)
+        Index Searches: 12
+        Buffers: shared hit=46
+Planning:
+  Buffers: shared hit=16
+Planning Time: 0.121 ms
+Execution Time: 0.062 ms

@@ -1,0 +1,12 @@
+table,index,bytes,pretty,definition
+customers,customers_pkey,22487040,21 MB,CREATE UNIQUE INDEX customers_pkey ON public.customers USING btree (id)
+customers,idx_customers_lower_email,40640512,39 MB,CREATE INDEX idx_customers_lower_email ON public.customers USING btree (lower(email))
+order_items,idx_order_items_order_id,492290048,469 MB,CREATE INDEX idx_order_items_order_id ON public.order_items USING btree (order_id)
+order_items,order_items_pkey,673857536,643 MB,CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)
+orders,idx_orders_created_at_desc,223584256,213 MB,CREATE INDEX idx_orders_created_at_desc ON public.orders USING btree (created_at DESC)
+orders,idx_orders_created_id,321331200,306 MB,"CREATE INDEX idx_orders_created_id ON public.orders USING btree (created_at DESC, id DESC)"
+orders,idx_orders_customer_cover,537763840,513 MB,"CREATE INDEX idx_orders_customer_cover ON public.orders USING btree (customer_id) INCLUDE (id, status, total)"
+orders,idx_orders_status_created,355565568,339 MB,"CREATE INDEX idx_orders_status_created ON public.orders USING btree (status, created_at)"
+orders,orders_pkey,229122048,219 MB,CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)
+products,idx_products_name_trgm,4284416,4184 kB,CREATE INDEX idx_products_name_trgm ON public.products USING gin (name gin_trgm_ops)
+products,products_pkey,2260992,2208 kB,CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)

@@ -1,0 +1,10 @@
+stage,metric,query,median_ms,p95_ms,min_ms,max_ms,runs
+before_server_ms,server,p6_nplus1_100x,1.015,1.177,0.912,1.224,20
+before_server_ms,server,p6_any,0.396,0.499,0.274,0.515,20
+before_client_wall_ms,client_wall,p6_nplus1_100x,41.359,41.807,41.198,42.608,20
+before_client_wall_ms,client_wall,p6_any,1.174,1.404,1.104,1.640,20
+stage,metric,query,median_ms,p95_ms,min_ms,max_ms,runs
+after_p6_server_ms,server,p6_nplus1_100x,1.099,1.152,1.024,1.172,20
+after_p6_server_ms,server,p6_any,0.397,0.437,0.315,0.455,20
+after_p6_client_wall_ms,client_wall,p6_nplus1_100x,43.336,43.586,43.094,44.084,20
+after_p6_client_wall_ms,client_wall,p6_any,1.222,1.389,1.075,1.795,20

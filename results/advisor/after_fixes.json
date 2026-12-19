@@ -1,0 +1,628 @@
+[
+  {
+    "kind": "missing_index",
+    "confidence": "high",
+    "confidence_code": "planner_used_index",
+    "cost_reduction": 0.932,
+    "scan_change": "Seq Scan → Index Scan",
+    "table": "public.orders",
+    "columns": [
+      "created_at",
+      "id"
+    ],
+    "proposed_index": {
+      "columns": [
+        {
+          "name": "created_at",
+          "order": "desc"
+        },
+        {
+          "name": "id",
+          "order": "desc"
+        }
+      ],
+      "include": [],
+      "lead": "sort",
+      "method": "btree",
+      "predicate": null
+    },
+    "definition_sql": "CREATE INDEX CONCURRENTLY \"idx_suggested\" ON \"public\".\"orders\" (\"created_at\" DESC, \"id\" DESC);",
+    "expected_benefit": "Estimated by the planner, not measured: the statement's plan cost would go from 902239.6 to 61484.7 (93% less), using the index instead of Seq Scan. Planner cost is not time.",
+    "explanation": "public.orders (about 9,998,931 rows) is filtered on created_at, id, and no existing index serves that.",
+    "size_estimate_bytes": 314188104,
+    "query": {
+      "sql": "SELECT * FROM orders ORDER BY created_at DESC, id DESC OFFSET $1 LIMIT $2",
+      "calls": 22,
+      "mean_ms": 1235.948,
+      "total_ms": 27190.866
+    }
+  },
+  {
+    "kind": "missing_index",
+    "confidence": "high",
+    "confidence_code": "planner_used_index",
+    "cost_reduction": 0.736,
+    "scan_change": "Seq Scan → Index Scan",
+    "table": "public.order_items",
+    "columns": [
+      "order_id"
+    ],
+    "proposed_index": {
+      "columns": [
+        {
+          "name": "order_id",
+          "order": "asc"
+        }
+      ],
+      "include": [],
+      "lead": "join",
+      "method": "btree",
+      "predicate": null
+    },
+    "definition_sql": "CREATE INDEX CONCURRENTLY \"idx_suggested\" ON \"public\".\"order_items\" (\"order_id\");",
+    "expected_benefit": "Estimated by the planner, not measured: the statement's plan cost would go from 554473.7 to 146615.2 (74% less), using the index instead of Seq Scan. Planner cost is not time.",
+    "explanation": "public.order_items (about 30,000,720 rows) is filtered on order_id, and no existing index serves that.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT o.id, o.total, oi.product_id, oi.quantity FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.customer_id = $1",
+      "calls": 22,
+      "mean_ms": 1659.869,
+      "total_ms": 36517.115
+    }
+  },
+  {
+    "kind": "missing_index",
+    "confidence": "high",
+    "confidence_code": "planner_used_index",
+    "cost_reduction": 0.263,
+    "scan_change": "Seq Scan → Index Scan",
+    "table": "public.orders",
+    "columns": [
+      "customer_id"
+    ],
+    "proposed_index": {
+      "columns": [
+        {
+          "name": "customer_id",
+          "order": "asc"
+        }
+      ],
+      "include": [],
+      "lead": "equality",
+      "method": "btree",
+      "predicate": null
+    },
+    "definition_sql": "CREATE INDEX CONCURRENTLY \"idx_suggested\" ON \"public\".\"orders\" (\"customer_id\");",
+    "expected_benefit": "Estimated by the planner, not measured: the statement's plan cost would go from 554473.7 to 408890.6 (26% less), using the index instead of Seq Scan. Planner cost is not time.",
+    "explanation": "public.orders (about 9,998,931 rows) is filtered on customer_id, and no existing index serves that.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT o.id, o.total, oi.product_id, oi.quantity FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.customer_id = $1",
+      "calls": 22,
+      "mean_ms": 1659.869,
+      "total_ms": 36517.115
+    }
+  },
+  {
+    "kind": "missing_index",
+    "confidence": "high",
+    "confidence_code": "planner_used_index",
+    "cost_reduction": 0.963,
+    "scan_change": "Seq Scan → Index Scan",
+    "table": "public.orders",
+    "columns": [
+      "created_at"
+    ],
+    "proposed_index": {
+      "columns": [
+        {
+          "name": "created_at",
+          "order": "desc"
+        }
+      ],
+      "include": [],
+      "lead": "sort",
+      "method": "btree",
+      "predicate": null
+    },
+    "definition_sql": "CREATE INDEX CONCURRENTLY \"idx_suggested\" ON \"public\".\"orders\" (\"created_at\" DESC);",
+    "expected_benefit": "Estimated by the planner, not measured: the statement's plan cost would go from 785785.6 to 29183.3 (96% less), using the index instead of Seq Scan. Planner cost is not time.",
+    "explanation": "public.orders (about 9,998,931 rows) is filtered on created_at, and no existing index serves that.",
+    "size_estimate_bytes": 224363561,
+    "query": {
+      "sql": "SELECT * FROM orders ORDER BY created_at DESC LIMIT $1",
+      "calls": 22,
+      "mean_ms": 516.414,
+      "total_ms": 11361.118
+    }
+  },
+  {
+    "kind": "missing_index",
+    "confidence": "high",
+    "confidence_code": "planner_used_index",
+    "cost_reduction": 0.938,
+    "scan_change": "Seq Scan → Index Scan",
+    "table": "public.orders",
+    "columns": [
+      "status",
+      "created_at"
+    ],
+    "proposed_index": {
+      "columns": [
+        {
+          "name": "status",
+          "order": "asc"
+        },
+        {
+          "name": "created_at",
+          "order": "asc"
+        }
+      ],
+      "include": [],
+      "lead": "equality",
+      "method": "btree",
+      "predicate": null
+    },
+    "definition_sql": "CREATE INDEX CONCURRENTLY \"idx_suggested\" ON \"public\".\"orders\" (\"status\", \"created_at\");",
+    "expected_benefit": "Estimated by the planner, not measured: the statement's plan cost would go from 184106.3 to 11471.0 (94% less), using the index instead of Seq Scan. Planner cost is not time.",
+    "explanation": "public.orders (about 9,998,931 rows) is filtered on status, created_at, and no existing index serves that.",
+    "size_estimate_bytes": 314188104,
+    "query": {
+      "sql": "SELECT * FROM orders WHERE status = $1 AND created_at >= $2 ORDER BY created_at DESC LIMIT $3",
+      "calls": 22,
+      "mean_ms": 371.087,
+      "total_ms": 8163.911
+    }
+  },
+  {
+    "kind": "missing_index",
+    "confidence": "high",
+    "confidence_code": "planner_used_index",
+    "cost_reduction": 0.247,
+    "scan_change": "Seq Scan → Bitmap Heap Scan",
+    "table": "public.orders",
+    "columns": [
+      "status"
+    ],
+    "proposed_index": {
+      "columns": [
+        {
+          "name": "status",
+          "order": "asc"
+        }
+      ],
+      "include": [],
+      "lead": "equality",
+      "method": "btree",
+      "predicate": {
+        "column": "shipped_at",
+        "null": false
+      }
+    },
+    "definition_sql": "CREATE INDEX CONCURRENTLY \"idx_suggested\" ON \"public\".\"orders\" (\"status\") WHERE \"shipped_at\" IS NOT NULL;",
+    "expected_benefit": "Estimated by the planner, not measured: the statement's plan cost would go from 147563.6 to 111111.2 (25% less), using the index instead of Seq Scan. Planner cost is not time.",
+    "explanation": "public.orders (about 9,998,931 rows) is filtered on status where shipped_at IS NOT NULL, and no existing index serves that.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT count(*) FROM orders WHERE status = $1 AND shipped_at IS NOT NULL",
+      "calls": 26,
+      "mean_ms": 605.05,
+      "total_ms": 15731.312
+    }
+  },
+  {
+    "kind": "missing_index",
+    "confidence": "high",
+    "confidence_code": "planner_used_index",
+    "cost_reduction": 0.73,
+    "scan_change": "Seq Scan → Bitmap Heap Scan",
+    "table": "public.orders",
+    "columns": [
+      "created_at"
+    ],
+    "proposed_index": {
+      "columns": [
+        {
+          "name": "created_at",
+          "order": "asc"
+        }
+      ],
+      "include": [],
+      "lead": "range",
+      "method": "btree",
+      "predicate": null
+    },
+    "definition_sql": "CREATE INDEX CONCURRENTLY \"idx_suggested\" ON \"public\".\"orders\" (\"created_at\");",
+    "expected_benefit": "Estimated by the planner, not measured: the statement's plan cost would go from 157065.6 to 42417.0 (73% less), using the index instead of Seq Scan. Planner cost is not time.",
+    "explanation": "public.orders (about 9,998,931 rows) is filtered on created_at, and no existing index serves that.",
+    "size_estimate_bytes": 224363561,
+    "query": {
+      "sql": "SELECT count(*) FROM orders WHERE created_at >= $1 AND created_at < $2",
+      "calls": 2,
+      "mean_ms": 476.574,
+      "total_ms": 953.147
+    }
+  },
+  {
+    "kind": "other_cause",
+    "confidence": "medium",
+    "confidence_code": "statistics_only",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "An existing index (idx_orders_created_id) serves this, but the statement is slow for another reason: The statement's sorts or hashes spilled to temporary files.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT * FROM orders ORDER BY created_at DESC, id DESC OFFSET $1 LIMIT $2",
+      "calls": 24,
+      "mean_ms": 1133.897,
+      "total_ms": 27213.538
+    }
+  },
+  {
+    "kind": "redundant_index",
+    "confidence": "medium",
+    "confidence_code": "leading_columns_covered",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "created_at"
+    ],
+    "proposed_index": null,
+    "definition_sql": "DROP INDEX CONCURRENTLY \"public\".\"idx_orders_created_at_desc\";",
+    "expected_benefit": "Measured from the collections: 214 MB of storage, and the index's upkeep on every write, would be freed.",
+    "explanation": "public.idx_orders_created_at_desc indexes created_at, which idx_orders_created_id (created_at, id) also leads with: that index can serve its reads, a little more slowly.",
+    "size_estimate_bytes": null,
+    "query": null
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "status"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_status_created already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT count(*) FROM orders WHERE status = $1 AND shipped_at IS NULL",
+      "calls": 4,
+      "mean_ms": 285.685,
+      "total_ms": 1142.739
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "created_at"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_created_at_desc already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT * FROM orders WHERE created_at >= $1 ORDER BY created_at DESC LIMIT $2",
+      "calls": 6,
+      "mean_ms": 154.704,
+      "total_ms": 928.226
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "created_at",
+      "id"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_created_id already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT * FROM orders WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT $3",
+      "calls": 4,
+      "mean_ms": 362.611,
+      "total_ms": 1450.443
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "customer_id"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_customer_cover already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT o.id, o.total, oi.product_id, oi.quantity FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.customer_id = $1",
+      "calls": 24,
+      "mean_ms": 1521.582,
+      "total_ms": 36517.967
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.order_items",
+    "columns": [
+      "order_id"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_order_items_order_id already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT o.id, o.total, oi.product_id, oi.quantity FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE o.customer_id = $1",
+      "calls": 24,
+      "mean_ms": 1521.582,
+      "total_ms": 36517.967
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "status"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_status_created already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT count(*) FROM orders WHERE status = $1 AND shipped_at IS NOT NULL",
+      "calls": 32,
+      "mean_ms": 600.308,
+      "total_ms": 19209.85
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "customer_id"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_customer_cover already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT * FROM orders WHERE customer_id = $1",
+      "calls": 50,
+      "mean_ms": 276.206,
+      "total_ms": 13810.302
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "created_at"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_created_at_desc already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT * FROM orders ORDER BY created_at DESC LIMIT $1",
+      "calls": 24,
+      "mean_ms": 473.384,
+      "total_ms": 11361.227
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "status",
+      "created_at"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_status_created already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT * FROM orders WHERE status = $1 AND created_at >= $2 ORDER BY created_at DESC LIMIT $3",
+      "calls": 32,
+      "mean_ms": 255.143,
+      "total_ms": 8164.581
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "created_at"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_created_at_desc already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT count(*) FROM orders WHERE created_at >= $1 AND created_at < $2",
+      "calls": 4,
+      "mean_ms": 481.023,
+      "total_ms": 1924.093
+    }
+  },
+  {
+    "kind": "no_index_needed",
+    "confidence": "high",
+    "confidence_code": "served_by_index",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": "public.orders",
+    "columns": [
+      "created_at",
+      "id"
+    ],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "No additional index is recommended. The existing index idx_orders_created_id already serves this predicate.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT created_at, id FROM orders ORDER BY created_at DESC, id DESC OFFSET $1 LIMIT $2",
+      "calls": 2,
+      "mean_ms": 584.895,
+      "total_ms": 1169.791
+    }
+  },
+  {
+    "kind": "insufficient_evidence",
+    "confidence": "low",
+    "confidence_code": "statistics_only",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": null,
+    "columns": [],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "This statement could not be read reliably (no table), so nothing is recommended for it.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "select (select count(*) from customers) c, (select count(*) from products) p, (select count(*) from orders) o, (select count(*) from order_items) i",
+      "calls": 1,
+      "mean_ms": 46426.347,
+      "total_ms": 46426.347
+    }
+  },
+  {
+    "kind": "insufficient_evidence",
+    "confidence": "low",
+    "confidence_code": "statistics_only",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": null,
+    "columns": [],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "This statement could not be read reliably (set operation), so nothing is recommended for it.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "select $1, count(*) from orders where status=$2 and shipped_at is null union all select $3, count(*) from orders where status=$4 and shipped_at is null union all select $5, count(*) from orders where status=$6 and shipped_at is not null",
+      "calls": 1,
+      "mean_ms": 3242.181,
+      "total_ms": 3242.181
+    }
+  },
+  {
+    "kind": "insufficient_evidence",
+    "confidence": "low",
+    "confidence_code": "statistics_only",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": null,
+    "columns": [],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "This statement could not be read reliably (expression), so nothing is recommended for it.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT * FROM customers WHERE lower(email) = $1",
+      "calls": 24,
+      "mean_ms": 200.855,
+      "total_ms": 4820.524
+    }
+  },
+  {
+    "kind": "insufficient_evidence",
+    "confidence": "low",
+    "confidence_code": "statistics_only",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": null,
+    "columns": [],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "This statement could not be read reliably (expression), so nothing is recommended for it.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT count(*) FROM orders WHERE EXTRACT($1 FROM created_at) = $2",
+      "calls": 24,
+      "mean_ms": 1208.654,
+      "total_ms": 29007.685
+    }
+  },
+  {
+    "kind": "insufficient_evidence",
+    "confidence": "low",
+    "confidence_code": "statistics_only",
+    "cost_reduction": null,
+    "scan_change": null,
+    "table": null,
+    "columns": [],
+    "proposed_index": null,
+    "definition_sql": null,
+    "expected_benefit": null,
+    "explanation": "This statement could not be read reliably (pattern), so nothing is recommended for it.",
+    "size_estimate_bytes": null,
+    "query": {
+      "sql": "SELECT count(*) FROM products WHERE name LIKE $1",
+      "calls": 22,
+      "mean_ms": 9.423,
+      "total_ms": 207.314
+    }
+  }
+]

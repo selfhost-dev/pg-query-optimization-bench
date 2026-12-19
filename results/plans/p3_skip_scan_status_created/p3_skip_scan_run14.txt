@@ -1,0 +1,24 @@
+Limit  (cost=77502.57..77504.90 rows=20 width=46) (actual time=112.626..126.324 rows=20.00 loops=1)
+  Buffers: shared hit=64398
+  ->  Gather Merge  (cost=77502.57..91129.38 rows=117002 width=46) (actual time=112.624..126.319 rows=20.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=64398
+        ->  Sort  (cost=76502.55..76624.43 rows=48751 width=46) (actual time=107.993..107.995 rows=20.00 loops=3)
+              Sort Key: created_at DESC
+              Sort Method: top-N heapsort  Memory: 27kB
+              Buffers: shared hit=64398
+              Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
+              ->  Parallel Bitmap Heap Scan on orders  (cost=1462.91..75205.30 rows=48751 width=46) (actual time=23.237..96.876 rows=67831.67 loops=3)
+                    Recheck Cond: (created_at >= '2026-11-20 00:00:00+00'::timestamp with time zone)
+                    Heap Blocks: exact=22953
+                    Buffers: shared hit=64382
+                    Worker 0:  Heap Blocks: exact=24408
+                    Worker 1:  Heap Blocks: exact=16416
+                    ->  Bitmap Index Scan on idx_orders_status_created  (cost=0.00..1433.66 rows=117003 width=0) (actual time=17.304..17.304 rows=203495.00 loops=1)
+                          Index Cond: (created_at >= '2026-11-20 00:00:00+00'::timestamp with time zone)
+                          Index Searches: 7
+                          Buffers: shared hit=565
+Planning Time: 0.113 ms
+Execution Time: 126.352 ms

@@ -1,0 +1,22 @@
+Limit  (cost=266631.49..266633.82 rows=20 width=46) (actual time=1130.335..1141.350 rows=20.00 loops=1)
+  Buffers: shared hit=93550
+  ->  Gather Merge  (cost=266631.49..1418109.48 rows=9886776 width=46) (actual time=1128.137..1139.149 rows=20.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=93550
+        ->  Sort  (cost=265631.47..275930.19 rows=4119490 width=46) (actual time=1107.234..1107.236 rows=16.33 loops=3)
+              Sort Key: created_at DESC, id DESC
+              Sort Method: top-N heapsort  Memory: 27kB
+              Buffers: shared hit=93550
+              Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
+              ->  Parallel Seq Scan on orders  (cost=0.00..156013.32 rows=4119490 width=46) (actual time=3.212..569.579 rows=3299999.67 loops=3)
+                    Filter: (ROW(created_at, id) < ROW('2026-11-20 08:58:33+00'::timestamp with time zone, 438829))
+                    Rows Removed by Filter: 33334
+                    Buffers: shared hit=93520
+Planning Time: 0.103 ms
+JIT:
+  Functions: 7
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 2.737 ms (Deform 0.184 ms), Inlining 0.000 ms, Optimization 0.443 ms, Emission 11.325 ms, Total 14.505 ms
+Execution Time: 1141.620 ms

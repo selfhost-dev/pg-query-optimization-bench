@@ -1,0 +1,24 @@
+Gather  (cost=146597.83..554473.73 rows=36 width=26) (actual time=612.047..2794.017 rows=30.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=173476 read=170100
+  ->  Parallel Hash Join  (cost=145597.83..553470.13 rows=15 width=26) (actual time=1236.523..2758.428 rows=10.00 loops=3)
+        Hash Cond: (oi.order_id = o.id)
+        Buffers: shared hit=173476 read=170100
+        ->  Parallel Seq Scan on order_items oi  (cost=0.00..375059.00 rows=12500300 width=20) (actual time=0.266..1435.872 rows=10000000.00 loops=3)
+              Buffers: shared hit=79956 read=170100
+        ->  Parallel Hash  (cost=145597.77..145597.77 rows=5 width=14) (actual time=378.938..378.939 rows=3.33 loops=3)
+              Buckets: 1024  Batches: 1  Memory Usage: 104kB
+              Buffers: shared hit=93520
+              ->  Parallel Seq Scan on orders o  (cost=0.00..145597.77 rows=5 width=14) (actual time=210.273..378.826 rows=3.33 loops=3)
+                    Filter: (customer_id = 123456)
+                    Rows Removed by Filter: 3333330
+                    Buffers: shared hit=93520
+Planning:
+  Buffers: shared hit=8
+Planning Time: 0.175 ms
+JIT:
+  Functions: 39
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.567 ms (Deform 0.778 ms), Inlining 239.570 ms, Optimization 165.704 ms, Emission 94.644 ms, Total 501.485 ms
+Execution Time: 2794.641 ms

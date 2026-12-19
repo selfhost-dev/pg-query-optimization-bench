@@ -1,0 +1,6 @@
+Index Scan using orders_pkey on orders  (cost=0.43..2.65 rows=1 width=46) (actual time=0.021..0.021 rows=1.00 loops=1)
+  Index Cond: (id = '1000'::smallint)
+  Index Searches: 1
+  Buffers: shared hit=4
+Planning Time: 0.044 ms
+Execution Time: 0.041 ms

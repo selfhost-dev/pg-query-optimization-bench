@@ -1,0 +1,25 @@
+Finalize Aggregate  (cost=149241.11..149241.12 rows=1 width=8) (actual time=606.582..623.134 rows=1.00 loops=1)
+  Buffers: shared hit=105838
+  ->  Gather  (cost=149240.89..149241.10 rows=2 width=8) (actual time=605.794..623.114 rows=3.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=105838
+        ->  Partial Aggregate  (cost=148240.89..148240.90 rows=1 width=8) (actual time=592.327..592.328 rows=1.00 loops=3)
+              Buffers: shared hit=105838
+              ->  Parallel Bitmap Heap Scan on orders  (cost=36702.72..146548.86 rows=676813 width=0) (actual time=209.903..498.356 rows=1005430.00 loops=3)
+                    Recheck Cond: (status = 'shipped'::text)
+                    Filter: (shipped_at IS NOT NULL)
+                    Heap Blocks: exact=33134
+                    Buffers: shared hit=105838
+                    Worker 0:  Heap Blocks: exact=28524
+                    Worker 1:  Heap Blocks: exact=32716
+                    ->  Bitmap Index Scan on idx_orders_status_created  (cost=0.00..36296.63 rows=2970650 width=0) (actual time=201.266..201.266 rows=3016290.00 loops=1)
+                          Index Cond: (status = 'shipped'::text)
+                          Index Searches: 1
+                          Buffers: shared hit=11424
+Planning Time: 0.093 ms
+JIT:
+  Functions: 23
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 1.028 ms (Deform 0.344 ms), Inlining 0.000 ms, Optimization 2.726 ms, Emission 18.716 ms, Total 22.470 ms
+Execution Time: 623.558 ms

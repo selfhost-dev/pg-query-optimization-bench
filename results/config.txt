@@ -1,0 +1,15 @@
+Run date: 2026-12-19 (UTC)
+Database: Selfhost.dev managed PostgreSQL 18.7 (Ubuntu 18.7-1.pgdg24.04+5) aarch64
+Instance: m7g.large (2 vCPU / 8 GiB), ap-south-1, 100 GB gp3 (3000 IOPS, 125 MB/s), single node
+Client: EC2 c7g.large (2 vCPU / 4 GiB), ap-south-1, separate from the database
+Settings recorded unchanged:
+  shared_buffers = 2GB
+  work_mem = 16MB
+  effective_cache_size = 6GB
+  random_page_cost = 1.1
+  effective_io_concurrency = 100
+  max_connections = 512
+Extensions: pg_stat_statements 1.12, pg_trgm 1.6, hypopg
+Index Advisor: on by default for the new database, hypothetical index checks (HypoPG) on
+AI review: not used; not measured
+Data generation: fixed seed 42, customers 1,000,000; products 100,000; orders 10,000,000; order_items 30,000,000; PKs only initially; tables created with autovacuum_enabled=false to capture stale-stats state

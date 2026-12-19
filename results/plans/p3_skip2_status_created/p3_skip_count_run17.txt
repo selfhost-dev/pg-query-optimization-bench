@@ -1,0 +1,15 @@
+Finalize Aggregate  (cost=7021.65..7021.66 rows=1 width=8) (actual time=34.132..36.691 rows=1.00 loops=1)
+  Buffers: shared hit=69379
+  ->  Gather  (cost=7021.43..7021.64 rows=2 width=8) (actual time=33.927..36.685 rows=2.00 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=69379
+        ->  Partial Aggregate  (cost=6021.43..6021.44 rows=1 width=8) (actual time=32.095..32.095 rows=1.00 loops=2)
+              Buffers: shared hit=69379
+              ->  Parallel Index Only Scan using idx_orders_status_created on orders  (cost=0.56..5566.90 rows=181814 width=0) (actual time=0.076..22.668 rows=151747.50 loops=2)
+                    Index Cond: (created_at >= '2026-11-20 00:00:00+00'::timestamp with time zone)
+                    Heap Fetches: 0
+                    Index Searches: 7
+                    Buffers: shared hit=69379
+Planning Time: 0.087 ms
+Execution Time: 36.719 ms

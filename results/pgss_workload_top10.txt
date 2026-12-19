@@ -1,0 +1,22 @@
+--- workload delta top 10 by total ---
+   20 calls    31129.5ms total  1556.48ms mean  SELECT o.id, o.total, oi.product_id, oi.quantity FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE
+   20 calls    24329.6ms total  1216.48ms mean  SELECT * FROM orders ORDER BY created_at DESC, id DESC OFFSET $1 LIMIT $2
+   20 calls    24154.9ms total  1207.74ms mean  SELECT count(*) FROM orders WHERE EXTRACT($1 FROM created_at) = $2
+   40 calls    12539.0ms total   313.47ms mean  SELECT * FROM orders WHERE customer_id = $1
+   20 calls    10311.7ms total   515.58ms mean  SELECT * FROM orders ORDER BY created_at DESC LIMIT $1
+   20 calls    10254.3ms total   512.71ms mean  SELECT count(*) FROM orders WHERE status = $1 AND shipped_at IS NOT NULL
+   20 calls     7425.9ms total   371.29ms mean  SELECT * FROM orders WHERE status = $1 AND created_at >= $2 ORDER BY created_at DESC LIMIT $3
+   20 calls     4352.3ms total   217.62ms mean  SELECT * FROM customers WHERE lower(email) = $1
+   20 calls      187.8ms total     9.39ms mean  SELECT count(*) FROM products WHERE name LIKE $1
+ 5940 calls       43.9ms total     0.01ms mean  SELECT * FROM orders WHERE id = $1
+--- workload delta top 10 by mean ---
+   20 calls    31129.5ms total  1556.48ms mean  SELECT o.id, o.total, oi.product_id, oi.quantity FROM orders o JOIN order_items oi ON oi.order_id = o.id WHERE
+   20 calls    24329.6ms total  1216.48ms mean  SELECT * FROM orders ORDER BY created_at DESC, id DESC OFFSET $1 LIMIT $2
+   20 calls    24154.9ms total  1207.74ms mean  SELECT count(*) FROM orders WHERE EXTRACT($1 FROM created_at) = $2
+   20 calls    10311.7ms total   515.58ms mean  SELECT * FROM orders ORDER BY created_at DESC LIMIT $1
+   20 calls    10254.3ms total   512.71ms mean  SELECT count(*) FROM orders WHERE status = $1 AND shipped_at IS NOT NULL
+   20 calls     7425.9ms total   371.29ms mean  SELECT * FROM orders WHERE status = $1 AND created_at >= $2 ORDER BY created_at DESC LIMIT $3
+   40 calls    12539.0ms total   313.47ms mean  SELECT * FROM orders WHERE customer_id = $1
+   20 calls     4352.3ms total   217.62ms mean  SELECT * FROM customers WHERE lower(email) = $1
+   20 calls      187.8ms total     9.39ms mean  SELECT count(*) FROM products WHERE name LIKE $1
+    6 calls        5.2ms total     0.86ms mean  SELECT setting::int FROM pg_settings WHERE name = $1

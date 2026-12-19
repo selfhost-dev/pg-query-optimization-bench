@@ -1,0 +1,8 @@
+Aggregate  (cost=2184.30..2184.31 rows=1 width=8) (actual time=10.184..10.185 rows=1.00 loops=1)
+  Buffers: shared hit=904
+  ->  Seq Scan on products  (cost=0.00..2154.00 rows=12121 width=0) (actual time=0.014..9.428 rows=11676.00 loops=1)
+        Filter: (name ~~ '%Widget%'::text)
+        Rows Removed by Filter: 88324
+        Buffers: shared hit=904
+Planning Time: 0.088 ms
+Execution Time: 10.221 ms

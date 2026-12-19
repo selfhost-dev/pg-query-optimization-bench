@@ -1,0 +1,14 @@
+Gather  (cost=1000.00..146598.97 rows=12 width=46) (actual time=134.543..316.481 rows=10.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=85861 read=7659
+  ->  Parallel Seq Scan on orders  (cost=0.00..145597.77 rows=5 width=46) (actual time=81.367..289.358 rows=3.33 loops=3)
+        Filter: (customer_id = 123456)
+        Rows Removed by Filter: 3333330
+        Buffers: shared hit=85861 read=7659
+Planning Time: 0.062 ms
+JIT:
+  Functions: 6
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.354 ms (Deform 0.110 ms), Inlining 0.000 ms, Optimization 0.457 ms, Emission 12.110 ms, Total 12.920 ms
+Execution Time: 316.679 ms

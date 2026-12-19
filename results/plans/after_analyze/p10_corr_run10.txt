@@ -1,0 +1,18 @@
+Finalize Aggregate  (cost=148346.07..148346.08 rows=1 width=8) (actual time=692.662..698.694 rows=1.00 loops=1)
+  Buffers: shared hit=44253 read=49267
+  ->  Gather  (cost=148345.85..148346.06 rows=2 width=8) (actual time=692.648..698.682 rows=3.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=44253 read=49267
+        ->  Partial Aggregate  (cost=147345.85..147345.86 rows=1 width=8) (actual time=671.404..671.405 rows=1.00 loops=3)
+              Buffers: shared hit=44253 read=49267
+              ->  Parallel Seq Scan on orders  (cost=0.00..145597.77 rows=699234 width=0) (actual time=6.278..575.467 rows=999815.67 loops=3)
+                    Filter: ((shipped_at IS NOT NULL) AND (status = 'shipped'::text))
+                    Rows Removed by Filter: 2333518
+                    Buffers: shared hit=44253 read=49267
+Planning Time: 0.075 ms
+JIT:
+  Functions: 14
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.759 ms (Deform 0.221 ms), Inlining 0.000 ms, Optimization 0.566 ms, Emission 14.240 ms, Total 15.565 ms
+Execution Time: 699.051 ms

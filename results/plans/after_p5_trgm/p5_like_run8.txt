@@ -1,0 +1,15 @@
+Aggregate  (cost=25.08..25.09 rows=1 width=8) (actual time=3.843..3.843 rows=1.00 loops=1)
+  Buffers: shared hit=897
+  ->  Bitmap Heap Scan on products  (cost=14.03..25.05 rows=10 width=0) (actual time=3.841..3.842 rows=0.00 loops=1)
+        Recheck Cond: (name ~~ '%widget%'::text)
+        Rows Removed by Index Recheck: 11676
+        Heap Blocks: exact=869
+        Buffers: shared hit=897
+        ->  Bitmap Index Scan on idx_products_name_trgm  (cost=0.00..14.03 rows=10 width=0) (actual time=1.548..1.548 rows=11676.00 loops=1)
+              Index Cond: (name ~~ '%widget%'::text)
+              Index Searches: 1
+              Buffers: shared hit=28
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.044 ms
+Execution Time: 3.856 ms
