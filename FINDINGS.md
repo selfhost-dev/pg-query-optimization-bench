@@ -122,16 +122,18 @@ Nested Loop -> Index Scan using idx_orders_customer_cover + Index Scan using idx
 
 ## Write cost and added index size
 
-Method: **100,000 single-row INSERTs** into `orders` (one statement per row, commit every 1,000 rows), from the client EC2. Not a per-index measurement: the "after" run includes all added indexes (7 added indexes total).
+Method: **100,000 single-row INSERTs** into `orders` (one statement per row, commit every 1,000 rows), from the client EC2. Not a per-index measurement: the "after" runs have all 7 added indexes in place, but only 4 of them are on `orders`, so only those 4 are updated by these inserts.
 
 ```text
-run                          rows    elapsed_s   rows/s    ms/row  start_id
-pk_only (baseline)       100000      39.066    2559.7     0.391  10000001
-after_all_indexes        100000      55.155    1813.1     0.552  10200001
-after_all_indexes_run2   100000      40.456    2471.8     0.405  10300001
+run                            rows    elapsed_s   rows/s    ms/row  start_id
+pk_only (baseline)         100000      39.066    2559.7     0.391  10000001
+after_all_indexes_initial  100000      44.338    2255.4     0.443  10100001
+after_all_indexes          100000      55.155    1813.1     0.552  10200001
+after_all_indexes_run2     100000      40.456    2471.8     0.405  10300001
 ```
 
-- Baseline PK-only: **39.066 s** (0.391 ms/row). After all added indexes: **40.456 s** and **55.155 s** (two raw runs); median **47.806 s**, **+22.4%** vs baseline, range **+3.6% to +41.2%** (single-client noise; per-index write cost and steady-state write amplification were **not measured**).
+- Baseline PK-only: **39.066 s** (0.391 ms/row, one run). With the added indexes: **44.338 s**, **55.155 s** and **40.456 s** (three raw runs); median **44.338 s**, **+13.5%** vs baseline, range **+3.6% to +41.2%** (single-client noise; per-index write cost and steady-state write amplification were **not measured**).
+- The initial run used the first version of the covering index, `INCLUDE (status, total)` (421 MB). It was then rebuilt as `INCLUDE (id, status, total)` (513 MB) before the other two runs. The number of indexes on `orders` was the same in all three. `insert_bench.log` labels the initial run `after_all_indexes`.
 - Added index size: 7 added indexes = **1,975,459,840 bytes = 1,883.9 MiB** (`results/final_indexes.csv`):
   - `idx_order_items_order_id` 469 MB
   - `idx_orders_customer_cover` 513 MB
